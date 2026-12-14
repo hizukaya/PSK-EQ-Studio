@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือการใช้งานฉบับสมบูรณ์ที่สุด · PSK EQ Studio v1.0</title>
+<style>
+  :root {
+    --bg: #080a10;
+    --panel: #111625;
+    --edge: rgba(255,255,255,.1);
+    --ink: #eef2ff;
+    --dim: #9aa5c4;
+    --mint: #3fe0a8;
+    --cyan: #38d9f5;
+    --ai: #9b7bff;
+    --amb: #ffb648;
+    --red: #ff5b69;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 12% 0%, rgba(155,123,255,.14), transparent 50%), var(--bg);
+    color: var(--ink);
+    font: 15px/1.68 "Segoe UI", "Noto Sans Thai", system-ui, sans-serif;
+  }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 20px 16px;
+    background: rgba(12,15,26,.96); border-right: 1px solid var(--edge);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .brand-badge {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, #2b1d52, #132b2d);
+    border: 1px solid rgba(63,224,168,.55); display: grid; place-items: center;
+    font-weight: 800; color: var(--mint);
+  }
+  .brand h1 { font-size: 16px; margin: 0; line-height: 1.2; }
+  .brand small { color: var(--dim); font-size: 12px; }
+  .search {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--edge);
+    background: #070910; color: var(--ink); margin-bottom: 12px; font-size: 13px;
+  }
+  .toc a {
+    display: block; padding: 5px 8px; border-radius: 7px; color: var(--dim);
+    text-decoration: none; font-size: 12.8px; transition: all .14s;
+  }
+  .toc a:hover { background: rgba(63,224,168,.12); color: #fff; }
+  .toc a.sub { padding-left: 18px; font-size: 12px; }
+  .toc .grp {
+    margin: 12px 0 4px; font-size: 11px; font-weight: 700; color: var(--cyan);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  main { padding: 28px 34px 64px; max-width: 1020px; }
+  .hero {
+    background: linear-gradient(135deg, rgba(63,224,168,.1), rgba(155,123,255,.1));
+    border: 1px solid rgba(63,224,168,.3); border-radius: 16px; padding: 22px 24px; margin-bottom: 24px;
+  }
+  .hero h2 { margin: 0 0 6px; font-size: 24px; }
+  .hero p { margin: 0; color: var(--dim); }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid var(--edge); color: #e2e8ff;
+  }
+  section {
+    background: var(--panel); border: 1px solid var(--edge); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 18px;
+  }
+  section.hidden { display: none; }
+  h3 { margin: 0 0 10px; font-size: 18.5px; color: var(--mint); border-bottom: 1px solid var(--edge); padding-bottom: 6px; }
+  h4 { margin: 16px 0 6px; font-size: 15px; color: var(--cyan); }
+  ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 5px; padding: 1px 6px; font: 12.5px Consolas, ui-monospace, monospace; color: #aefae0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  th, td { border: 1px solid var(--edge); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: rgba(255,255,255,.05); color: var(--cyan); }
+  .tip {
+    background: rgba(63,224,168,.08); border-left: 3px solid var(--mint);
+    padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-size: 13.5px;
+  }
+  .warn {
+    background: rgba(255,182,72,.09); border-left: 3px solid var(--amb);
+    padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-size: 13.5px;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--edge); }
+    main { padding: 18px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">PSK</div>
+      <div>
+        <h1>PSK EQ Studio v1.0</h1>
+        <small>Complete Manual · Windows &amp; Android</small>
+      </div>
+    </div>
+    <input class="search" id="searchBox" placeholder="🔍 ค้นหาฟีเจอร์ / ปุ่ม / การแก้ปัญหา...">
+    <nav class="toc" id="toc">
+      <div class="grp">เริ่มต้นและติดตั้ง</div>
+      <a href="#s-arch">1. สถาปัตยกรรมและ Signal Chain (7 ด่าน)</a>
+      <a href="#s-install">2. การติดตั้ง Windows, APO &amp; Android APK</a>
+      <a href="#s-head">3. หน้าจอหลัก, แถบหัว, AI Tune, Easy Mode &amp; 24 ธีม</a>
+      <div class="grp">9 Studio Workspaces</div>
+      <a class="sub" href="#s-eq">4.1 Graphic EQ &amp; 5 Visualizer Styles</a>
+      <a class="sub" href="#s-param">4.2 Parametric, 69 AutoEQ, Room &amp; Cloning</a>
+      <a class="sub" href="#s-dyn">4.3 Dynamics, Crossover &amp; Shield/Ad-Guard</a>
+      <a class="sub" href="#s-fx">4.4 FX, Spatial, 8D, HRTF &amp; Vectorscope</a>
+      <a class="sub" href="#s-mix">4.5 Mixer, FIR, 4-Stem, Scene &amp; Multi-Bus</a>
+      <a class="sub" href="#s-studio">4.6 Studio I/O, Mic Lab, WAV, OBS &amp; Pipe</a>
+      <a class="sub" href="#s-rta">4.7 Analyzer (6 โหมด), EBU R128 &amp; Dual-FFT</a>
+      <a class="sub" href="#s-pre">4.8 24 Presets, EQ Match, QR Card &amp; LAN Sync</a>
+      <a class="sub" href="#s-pro">4.9 Health Audit, NIOSH &amp; Blind ABX</a>
+      <div class="grp">Android และอ้างอิง</div>
+      <a href="#s-android">5. Android (APK v1.0, Wi-Fi PC &amp; Hi-Res)</a>
+      <a href="#s-keys">6. คีย์ลัด, OSC, REST API &amp; ตำแหน่งไฟล์</a>
+      <a href="#s-faq">7. ตารางแก้ปัญหาที่พบบ่อย</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2>คู่มือการใช้งานฉบับสมบูรณ์ · PSK EQ Studio v1.0</h2>
+      <p>ระบบปรับแต่งเสียงระดับสตูดิโอทั้ง Windows (<code>PSK EQ Studio.exe</code>) และ Android (<code>PSK-EQ-v1.0.apk</code>) ขับเคลื่อนด้วย Pure-Rust DSP Core (<code>crates/psk-dsp</code> + <code>psk_dsp.wasm</code>), Equalizer APO, Calm Header Telemetry, Visualizer 5–6 รูปแบบ, Wi-Fi PC Remote, Hi-Res 32-bit Float Engine และ 24 ธีมสำเร็จรูป</p>
+      <div class="pillrow">
+        <span class="pill">9 Workspaces + Easy Mode</span>
+        <span class="pill">60-Band EQ + 69 AutoEQ</span>
+        <span class="pill">5 Scope + 6 RTA Visualizers</span>
+        <span class="pill">24 Presets + 24 Themes</span>
+        <span class="pill">Wi-Fi PC Remote &amp; Wireless Calib</span>
+        <span class="pill">NIOSH Guard &amp; Brickwall -0.1 dBFS</span>
+      </div>
+    </div>
+
+    <section id="s-arch">
+      <h3>1. สถาปัตยกรรมระบบและลำดับสายสัญญาณ (7-Stage Signal Chain)</h3>
+      <h4>1.1 เส้นทางเสียงบน Windows (เลือกได้ 2 โหมด)</h4>
+      <ul>
+        <li><strong>โหมด Equalizer APO (<code>APO Active</code> — ค่าเริ่มต้น):</strong> <code>PSK EQ Studio.exe</code> ใช้ Rust + WebView2 + Local Server (<code>127.0.0.1:47831</code>) เขียนไฟล์ <code>pskeq.txt</code> แบบ Atomic Write พร้อมระบบ Watchdog ตรวจยืนยัน 2 รอบทุก 3 วินาที และบันทึกค่าปลอดภัยไว้ที่ <code>pskeq-last-good.txt</code> เมื่อเปิดเพลงทดสอบในโปรแกรม ขณะ APO ทำงาน ตัว AudioWorklet จะรับค่า <code>apoActive</code> เพื่อข้าม EQ ซ้ำซ้อนให้อัตโนมัติ</li>
+        <li><strong>โหมด Rust Full-DSP Audio Pipe (ทางเลือกผ่าน Virtual Cable):</strong> เปิดใช้ใน <em>Studio I/O &amp; Live</em> เพื่อส่งเสียงจาก Virtual Audio Cable เข้า <code>crates/psk-dsp</code> ประมวลผล Tube/Tape Saturation, Exciter, 4-Band MBC, Dynamic EQ, 8D และ Gaming Shield ทั้ง Windows พร้อมปิด EQ ฝั่ง APO อัตโนมัติ</li>
+      </ul>
+      <h4>1.2 เส้นทางเสียงบน Android</h4>
+      <ul>
+        <li><code>EqService</code> ทำงานแบบ Foreground Service บน Audio Session <code>0</code> (Global Mix) และ Session รายแอป ขับเคลื่อน Android <code>DynamicsProcessing</code> (PreEQ 64-Band + MBC 10-Band + Limiter <code>-0.1 dBFS</code>), <code>LoudnessEnhancer</code>, <code>Virtualizer</code>, <code>HiResEngine</code> (32-bit Float USB-DAC) และ <code>MediaTrackListener</code></li>
+      </ul>
+      <h4>1.3 ลำดับสายสัญญาณ 7 ด่าน</h4>
+      <ol>
+        <li><strong>Preamp &amp; Polarity:</strong> Master Gain L/R (<code>-24</code> ถึง <code>+12 dB</code>), Auto-Preamp Compensation, Night Offset (<code>-3.5 dB</code>), Invert Phase L/R</li>
+        <li><strong>Graphic EQ &amp; Linear-Phase FIR:</strong> 5 / 10 / 15 / 30 / 60-Band ISO หรือ Linear-Phase FIR Convolution (<code>1024–4096 taps</code>)</li>
+        <li><strong>Parametric EQ (10-Band):</strong> Bell, Low/High Shelf, HP, LP, Notch, All-Pass + <code>🎧 Solo</code></li>
+        <li><strong>Dynamic Contour &amp; Crossover:</strong> Dynamic EQ (<code>3.2 kHz</code>), Subsonic/Bass, De-Esser, 2-Way Crossover (<code>6–48 dB/Oct</code> LR/BW/Bessel + Sub-Out 2.1)</li>
+        <li><strong>Saturation &amp; Dynamics:</strong> 2x/4x OS Tube/Tape Saturation, Harmonic Exciter, Broadcast Ad-Guard AGC, Compressor, 4/10-Band MBC, FPS Gaming Transient Shield</li>
+        <li><strong>Time &amp; Spatial FX:</strong> Chorus, BPM-Sync Delay, Reverb (Hall/Room/Plate), M/S Bus, Bass Mono-Maker, Widener, Speaker Delay (ms), 8D Auto-Pan, 3D HRTF Binaural, 4-Stem Separator</li>
+        <li><strong>Safety Protection:</strong> NIOSH Safe Hearing Auto-Taper + Brickwall Safety Limiter (<code>-0.1 dBFS</code>) + Panic Hook</li>
+      </ol>
+    </section>
+
+    <section id="s-install">
+      <h3>2. การติดตั้งและเตรียมระบบ (Windows &amp; Android)</h3>
+      <h4>2.1 ไฟล์ภายในชุดติดตั้ง</h4>
+      <table>
+        <thead><tr><th>ชื่อไฟล์</th><th>บทบาทการใช้งาน</th></tr></thead>
+        <tbody>
+          <tr><td><code>PSK_EQ_Setup_v1.0.exe</code></td><td>ตัวติดตั้งอัตโนมัติบน Windows พร้อมช่วยติดตั้ง Equalizer APO และเปิดสิทธิ์เขียนโฟลเดอร์ <code>config</code></td></tr>
+          <tr><td><code>EqualizerAPO-x64-1.4.2.exe</code></td><td>เอ็นจินประมวลผลเสียงระดับระบบของ Windows x64</td></tr>
+          <tr><td><code>PSK-EQ-v1.0.apk</code></td><td>แอป Android (Android 9 / API 28 ขึ้นไป ลงนาม Release แล้ว)</td></tr>
+          <tr><td><code>PSK_EQ_Studio_v1.0_Release.zip</code></td><td>ชุด Portable สำหรับแตกไฟล์เปิด <code>PSK EQ Studio.exe</code> ทันที</td></tr>
+          <tr><td><code>PSK_EQ_User_Manual.html / .md</code></td><td>คู่มือฉบับสมบูรณ์แบบเว็บออฟไลน์ (ค้นหาได้) และ Markdown</td></tr>
+        </tbody>
+      </table>
+      <h4>2.2 ขั้นตอนติดตั้งบน Windows &amp; Onboarding</h4>
+      <ol>
+        <li>เปิด <code>PSK_EQ_Setup_v1.0.exe</code> → เลือก <strong>Install Equalizer APO 1.4.2</strong> และ <strong>Create Desktop shortcut</strong></li>
+        <li>เมื่อ <strong>Equalizer APO Configurator</strong> เปิดขึ้น ให้ติ๊กเลือกอุปกรณ์ขาออกหลักที่ใช้งาน (Speakers / Headphones / USB DAC) → กด OK และรีสตาร์ต Windows 1 ครั้ง</li>
+        <li>ตัวติดตั้งรัน <code>icacls "C:\Program Files\EqualizerAPO\config" /grant *S-1-5-32-545:(OI)(CI)M</code> ให้อัตโนมัติ</li>
+        <li>เปิด <code>PSK EQ Studio.exe</code> ครั้งแรก ทำตาม <strong>Onboarding Wizard</strong> 3 ขั้น: เลือกภาษา (ไทย/EN) → เลือกแนวเสียงที่ฟังบ่อย → เช็กป้ายสีเขียว <code>APO Active</code></li>
+      </ol>
+      <div class="warn"><strong>หมายเหตุอัปเกรดจาก Android รุ่นเก่า (เช่น v4.0):</strong> เนื่องจากรุ่นนี้รีเซ็ต Android <code>versionCode</code> กลับเป็น <code>1</code> (<code>versionName="1.0"</code>) ต้อง<strong>ลบแอปเวอร์ชันเดิมออกก่อน</strong> จึงจะติดตั้ง <code>PSK-EQ-v1.0.apk</code> ได้สำเร็จ</div>
+    </section>
+
+    <section id="s-head">
+      <h3>3. หน้าจอหลัก, แถบหัวอัจฉริยะ, AI Smart Tune, Easy Mode และ 24 ธีม</h3>
+      <ul>
+        <li><strong>Smart Telemetry Pill (<code>#intelPill</code>):</strong> แสดงแนวเสียงสด (Genre หน่วงการสลับ <code>2600 ms</code>), ค่า LUFS / Peak (<code>tabular-nums</code> อัปเดตทุก <code>850 ms</code>), ปุ่ม <code>👁 นิ่ง</code> / <code>▶ Live</code> (เข้าโหมด <strong>Calm Mode</strong> หยุดการขยับตัวเลข), ชื่ออุปกรณ์ (<code>📌 ผูกอุปกรณ์</code>), ชื่อแอป (<code>🎯 ผูกแอป</code>) และชื่อเพลง (<code>🎵 ผูกเพลง</code>)</li>
+        <li><strong>ปุ่มขวาสุด:</strong> <code>EQ เปิด/Bypass</code>, <code>A/B</code> (เทียบเสียง), <code>โหมดง่าย/โหมดสตูดิโอ</code>, <code>🖥 PC Wi-Fi</code> (Android), <strong>24 ธีม</strong>, และ <code>ไทย / EN</code></li>
+        <li><strong>✨ AI Smart Tune &amp; Quick Strip:</strong> พิมพ์คำสั่งไทย/EN เช่น <code>"ร้องชัด เบสนุ่ม ลด 200Hz"</code> หรือกด Chip สำเร็จรูป 6 ปุ่ม · Quick Toggles: <code>🎤 ตัดเสียงร้อง</code>, <code>🌙 กลางคืน</code>, <code>-14 LUFS</code>, <code>Auto-Adapt</code>, <code>Auto-App</code>, <code>SUPER DSP</code></li>
+        <li><strong>Easy Mode:</strong> 6 การ์ดบรรยากาศ + 5 สไลเดอร์ง่าย (เบส, เสียงร้อง, ความใส, เวทีเสียง, ความดัง)</li>
+      </ul>
+      <h4>รายชื่อ 24 ธีมสีทั้ง 4 หมวด</h4>
+      <table>
+        <thead><tr><th>หมวดหมู่</th><th>รายชื่อธีม</th></tr></thead>
+        <tbody>
+          <tr><td>Studio Reference</td><td>Emerald Studio, Obsidian Mono, Cobalt Console, Studio Gold, Neve Copper, Graphite Teal</td></tr>
+          <tr><td>Analog &amp; Vintage</td><td>Tube Warmth, McIntosh VU, 80s Cassette, Dark Vinyl, Analog Olive, Desert Mastering</td></tr>
+          <tr><td>Cyber &amp; Neon</td><td>Violet Synth, Cyberpunk 2077, Synthwave Outrun, Crimson Arena, Phosphor Matrix, Ultraviolet Club</td></tr>
+          <tr><td>Nature &amp; Light</td><td>Arctic Frost, Sakura Night, Zen Matcha, Pacific Sunset, Abyssal Biolume, <strong>Daylight Studio (Light Mode)</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s-eq">
+      <h3>4.1 Graphic EQ &amp; 5 รูปแบบ Equalizer Visualizer</h3>
+      <ul>
+        <li><strong>Master Scope + Visualizer (<code>#scopeStyleSel</code>):</strong> ลากเมาส์วาดโค้ง <em>Drag-to-Sculpt</em> บนกราฟได้สด, ดับเบิลคลิกเพื่อคืนค่า <code>0 dB</code>, และสลับรูปแบบได้ 5 สไตล์: <code>Bars + Peaks</code>, <code>Neon Wave</code>, <code>Mirror Pulse</code>, <code>Plasma Orbs</code>, และ <code>Calm Curve</code> (นิ่งไม่เต้น)</li>
+        <li><strong>Console Sliders:</strong> แยกสีบวก (มิ้นต์) / ลบ (เหลืองอำพัน) พร้อมไฟ <code>.mglow</code> (<code>LED: Live</code>) เลือกได้ <strong>EQ 5 / 10 / 15 / 30</strong> (ครบ <code>25 Hz–20k Hz</code> ในหน้าเดียวบน Desktop) และ <strong>EQ 60</strong></li>
+        <li><strong>เครื่องมือปรับแต่ง:</strong> <code>LINK L/R</code>, <code>Auto-Preamp</code>, <code>Phase L / R</code>, ช่องความถี่อิสระ (<code>16–22000 Hz</code>), ปุ่ม <code>-0.5/+0.5</code>, <code>Shift + ลาก/Scroll</code> (`0.1 dB`), <code>ความถี่มาตรฐาน (ISO)</code>, <code>Flat</code>, <code>Undo (60 ขั้น)</code>, และเครื่องเล่น MP3/WAV/FLAC พร้อมปุ่ม <code>🎧 Hi-Res 32f</code></li>
+      </ul>
+    </section>
+
+    <section id="s-param">
+      <h3>4.2 Parametric EQ, 69 AutoEQ, วัดห้อง Sweep และ Cross-Headphone Cloning</h3>
+      <ul>
+        <li><strong>10-Band Interactive Graph:</strong> รองรับ <code>PEAKING</code>, <code>LOW SHELF</code>, <code>HIGH SHELF</code>, <code>HIGH PASS</code>, <code>LOW PASS</code>, <code>NOTCH</code>, <code>ALL-PASS</code> · ลากจุดปรับ Freq/Gain, หมุน Scroll ปรับค่า Q, ดับเบิลคลิกสร้างจุดใหม่, กด <code>🎧 Solo</code> ฟังเฉพาะย่าน</li>
+        <li><strong>คลัง AutoEQ ในตัว 69 รุ่น:</strong> ค้นหาในช่อง <code>#hpSearch</code> (เช่น <code>Sennheiser</code>, <code>Sony</code>, <code>Moondrop</code>, <code>Truthear</code>, <code>Apple AirPods</code>, <code>HyperX</code>, <code>Yamaha HS5</code>) เลือก Target Blend (`Neutral`, `Harman Bass +2.5 dB`, `Warm Studio`, `Airy Detail`) หรือนำเข้าไฟล์ `.txt`</li>
+        <li><strong>Auto-Room &amp; Wireless Calib:</strong> กด <code>วัดห้องด้วย Sweep + ไมค์</code> (3.2 วิ) หรือกด <code>📡 วัดห้องไร้สาย + L/R Delay</code> เมื่อจับคู่มือถือใน Wi-Fi เพื่อคำนวณ PEQ และ Speaker Delay L/R (`ms`)</li>
+        <li><strong>🎭 Cross-Headphone Sound Cloning:</strong> เลือกรุ่นหูฟังจริงของคุณเทียบกับรุ่นเป้าหมาย แล้วปรับ Strength (`25–100%`) กด <code>🎭 Clone</code></li>
+      </ul>
+    </section>
+
+    <section id="s-dyn">
+      <h3>4.3 Dynamics &amp; Crossover</h3>
+      <ul>
+        <li><strong>Crossover Visualizer (<code>#xoCv</code>):</strong> กราฟเส้น Low-Pass (มิ้นต์), High-Pass (ฟ้า) และ Vector Sum (ขาว) รองรับ Slope <code>6–48 dB/Oct</code> (Linkwitz-Riley / Butterworth / Bessel), Mute/Invert Low/High และ <code>Sub-Out 2.1 (APO)</code></li>
+        <li><strong>Compressor, 10-Band MBC &amp; Safety Limiter:</strong> แยก 10 ย่าน <code>SUB..AIR</code>, ปุ่ม <code>ทุกย่านพร้อมกัน</code>, พรีเซ็ต <code>DRC OFF / Light / Medium / Heavy (Car)</code>, และ Mandatory Brickwall Limiter (<code>-0.1 dBFS</code>)</li>
+        <li><strong>🎯 FPS Transient Shield &amp; 🎙 Broadcast Ad-Guard:</strong> ลดเสียงระเบิดดันเสียงฝีเท้า <code>2–6 kHz</code> และคุมระดับความดังโฆษณาอัตโนมัติ</li>
+      </ul>
+    </section>
+
+    <section id="s-fx">
+      <h3>4.4 FX, Spatial, 8D, HRTF &amp; Vectorscope</h3>
+      <ul>
+        <li><strong>FX Rack:</strong> Reverb (`Hall / Room / Plate`), BPM-Sync Delay (`1/4`, `1/8`, `1/8d`, `1/16` + <code>Sync Delay</code>), Chorus, Subsonic, Bass Boost, De-Esser</li>
+        <li><strong>Spatial, 8D &amp; HRTF:</strong> <code>8D AUTO-PAN</code>, <code>HRTF Room</code> (Nearfield Studio / 5.1 Surround / 7.1.4 Atmos / Live Concert Hall) + <code>🧭 Gyro Track</code> + <code>Yaw (-90°..+90°)</code> + จอ <strong>Goniometer</strong> &amp; Phase Correlation (`-1..+1`)</li>
+        <li><strong>Advanced Tone:</strong> Dynamic EQ, Smart Loudness, Saturation (`Tube 2x OS` / `Tape 4x OS`) และ Voice Ducking (`ลดเพลงเมื่อพูด`)</li>
+      </ul>
+    </section>
+
+    <section id="s-mix">
+      <h3>4.5 Mixer, Linear-Phase FIR, 4-Stem, Scene Pads &amp; WASAPI Multi-Bus</h3>
+      <ul>
+        <li><strong>Control Room Monitor Matrix:</strong> <code>Stereo</code>, <code>Mono</code>, <code>Side L-R</code>, <code>Swap L/R</code>, <code>Mute L/R</code>, <code>DIM -20 dB</code>, <code>PHASE L/R</code>, มาตร L/R และค่า LUFS / True Peak / Headroom</li>
+        <li><strong>Mastering Bus:</strong> <code>Linear-Phase FIR</code> (`1024 / 2048 / 4096 taps`), Mid/Side Bus, Bass Mono-Maker และ Speaker Delay L/R (`ms`)</li>
+        <li><strong>4-Stem Separator Console:</strong> ปรับแยก <code>VOCAL</code>, <code>DRUMS</code>, <code>BASS</code>, <code>OTHER</code> + <code>MASTER</code> พร้อมปุ่มลัด <code>🎤 Karaoke</code>, <code>🗣 Acapella</code>, <code>🥁 Drums+Bass</code></li>
+        <li><strong>Scene Pads (1–8) &amp; WASAPI Multi-Bus Mixer:</strong> บันทึกค่าทุกอย่างลง Pad 1–8 และแยกปรับระดับเสียงโปรแกรม Windows เป็น 3 บัส <code>🎵 MUSIC</code> / <code>🎮 GAME</code> / <code>🎙 VOICE</code></li>
+      </ul>
+    </section>
+
+    <section id="s-studio">
+      <h3>4.6 Studio I/O, Mic Lab, WAV Recorder, OBS &amp; Rust Audio Pipe</h3>
+      <ul>
+        <li><strong>Signal Path &amp; Test Generator:</strong> <code>Test Beat 128 BPM</code>, <code>Pink Noise</code>, <code>White Noise</code>, <code>Sine Sweep 20Hz-20kHz</code>, <code>Phase Check L/R</code></li>
+        <li><strong>Mic Lab + Auto-Notch &amp; VST Rack:</strong> เปิดไมค์พร้อม <code>SFD Auto-Notch</code> กันหอน, สแกน VST2/VST3/CLAP</li>
+        <li><strong>32-bit Float WAV Recorder &amp; OBS:</strong> อัดเสียง Lossless 32-bit IEEE Float WAV ลง `%USERPROFILE%\Documents\PSK_EQ_Recordings\`, ปุ่ม <code>🌊 Stream Safe Split</code> และเชื่อม OBS (`ws://127.0.0.1:4455`)</li>
+        <li><strong>MIDI Learn, Wi-Fi Remote (:47832), Webhook &amp; Audio Pipe:</strong> เปิด Wi-Fi Remote (`pskeq-sync://`), ทดสอบ Game GSI / Stream Deck Webhook, และเปิด <code>SYSTEM FULL-DSP AUDIO PIPE</code> ผ่าน Virtual Cable</li>
+      </ul>
+    </section>
+
+    <section id="s-rta">
+      <h3>4.7 Analyzer &amp; EBU R128 (6 โหมด RTA Visualizer)</h3>
+      <ul>
+        <li><strong>RTA Spectrum (FFT 2048–16384):</strong> รันบน <code>OffscreenCanvas</code> ใน Web Worker เลือกได้ 6 โหมด: <code>LED Bars</code>, <code>Smooth Wave</code>, <code>Mirror Symmetry</code>, <code>Glow Orbs</code>, <code>Thermal Bars</code>, และ <code>Spectrogram Waterfall</code> พร้อมปรับ Decay และ Clear Peak</li>
+        <li><strong>EBU R128 Loudness Radar:</strong> เป้าหมาย `-14 / -16 / -23 LUFS` แสดง `M / S / I / LRA / True Peak dBTP`</li>
+        <li><strong>Dual-FFT Transfer Function:</strong> วัด Magnitude / Phase Trace / Coherence และคำนวณ Acoustic Delay + ปุ่ม <code>⏱ Apply Delay</code></li>
+      </ul>
+    </section>
+
+    <section id="s-pre">
+      <h3>4.8 Presets (24 โปรไฟล์), Reference EQ Match, QR Card &amp; LAN Sync</h3>
+      <ul>
+        <li><strong>24 Factory Presets + 4 Engineer Packs:</strong> (`Mastering`, `FOH PA`, `Esports`, `Audiophile`) ค้นหา/กรอง 5 หมวดหมู่ กด <code>Flat</code> จะรีเซ็ตทั้ง GEQ และ Parametric</li>
+        <li><strong>🖼 Preset Card PNG+QR &amp; Import:</strong> Export การ์ดพรีเซ็ต PNG พร้อม QR, Export/Import JSON / APO `.txt`, Backup/Restore, สแกน QR กล้อง/ไฟล์รูป, รองรับโค้ด <code>PSKEQ1 / KJEQ2 / KJEQ1 / TGEQ9 / SUKSAN-SET / GraphicEQ</code></li>
+        <li><strong>Auto-Switch &amp; Reference EQ Match:</strong> โหมด <code>Audio-First</code> vs <code>Window Focus</code>, <code>Now Playing Auto-EQ</code>, และ <code>🎯 Reference Track EQ Matcher</code> วิเคราะห์ LTAS 30 แบนด์ปรับตาม `Strength %`</li>
+        <li><strong>📡 LAN Zero-Cloud Sync:</strong> สแกนหา PC ใน Wi-Fi (`🔍 ค้นหา PC`), กรอก Token, กด <code>⬇ Pull</code> / <code>⬆ Push</code> รวมพรีเซ็ตแบบไม่ทับของเดิม</li>
+      </ul>
+    </section>
+
+    <section id="s-pro">
+      <h3>4.9 Health Audit, NIOSH Safe Hearing Guard, Watchdog &amp; Blind ABX</h3>
+      <ul>
+        <li><strong>Gain Staging Audit:</strong> คำนวณ Safety Score (`0–100/100`) และปุ่ม <code>Auto-Fix</code> ลด Preamp อัตโนมัติ</li>
+        <li><strong>NIOSH Safe Hearing Guard:</strong> เก็บ Dose ตามเกณฑ์ <code>85 dB / 8 ชม.</code> (อัตราแลกเปลี่ยน `3 dB`) พร้อมสวิตช์ <code>🛡 Ear-Fatigue Taper</code> และปุ่ม <code>Reset Dose</code>, <code>เปิดพร้อม Windows</code>, และ <code>RESET / PANIC</code></li>
+        <li><strong>APO Health &amp; Live Config Inspector:</strong> ดู Watchdog Log และอ่านไฟล์ <code>pskeq.txt</code> ล่าสุด</li>
+        <li><strong>👂 Blind ABX Ear-Test Trainer (5 รอบ LUFS-Matched):</strong> เปรียบเทียบ A / B / X แบบสุ่มชดเชยความดัง</li>
+      </ul>
+    </section>
+
+    <section id="s-android">
+      <h3>5. การใช้งานบน Android (PSK-EQ-v1.0.apk)</h3>
+      <ul>
+        <li><strong>Global DSP &amp; Quick Settings Tile:</strong> ควบคุมเสียงทั้งเครื่องผ่าน <code>EqService</code> (`DynamicsProcessing` 64-Band + MBC 10-Band) พร้อมปุ่มลัดบน Quick Settings</li>
+        <li><strong>🖥 Wi-Fi PC Remote &amp; Wireless Calib:</strong> แตะ <code>🖥 PC Wi-Fi</code> → ค้นหา PC (UDP <code>47833</code>) → ยืนยัน Pair 1 คลิกบน PC → ปรับ EQ, Volume, AI Tune และวัดห้องไร้สายให้ PC ได้เลย</li>
+        <li><strong>🎧 Hi-Res 32-bit Float / USB-DAC (<code>HiResEngine</code>):</strong> แตะ <code>🎧 Hi-Res 32f</code> เล่นไฟล์ตรงออก USB DAC ความละเอียด 32-bit Float</li>
+        <li><strong>Auto-App / Track / Hardware:</strong> กด <code>🔓 เปิดสิทธิ์อ่านแอป/เพลง</code> เพื่อเปิด Notification Listener (<code>MediaTrackListener</code>) และระบบจะสลับพรีเซ็ตอัตโนมัติตามแอป เพลง หรือหูฟัง Bluetooth / USB DAC ที่เชื่อมต่อ</li>
+      </ul>
+    </section>
+
+    <section id="s-keys">
+      <h3>6. คีย์ลัด, OSC, REST APIs และตำแหน่งไฟล์ระบบบน Windows</h3>
+      <table>
+        <thead><tr><th>หัวข้อ / คีย์ลัด</th><th>คำสั่ง / ตำแหน่งอ้างอิง</th></tr></thead>
+        <tbody>
+          <tr><td>Global Hotkeys (ทำงานแม้พับ Tray)</td><td><code>Ctrl+Alt+E</code> (Bypass) · <code>Ctrl+Alt+1</code> (Flat) · <code>Ctrl+Alt+2</code> (Hi-Fi) · <code>Ctrl+Alt+3</code> (เบสหนัก)</td></tr>
+          <tr><td>คีย์บอร์ดในหน้าจอ</td><td><code>←/→</code> เลือกแบนด์ · <code>↑/↓</code> เพิ่ม/ลด <code>0.5 dB</code> (<code>Shift</code> ทีละ <code>0.1 dB</code>) · <code>Space / B / C / Ctrl+Z</code></td></tr>
+          <tr><td>Network Ports</td><td>App <code>127.0.0.1:47831</code> · Wi-Fi Remote <code>0.0.0.0:47832</code> (<code>/remote</code>) · UDP Discovery <code>47833</code> · OSC UDP <code>9000</code></td></tr>
+          <tr><td>OSC Addresses</td><td><code>/pskeq/bypass</code>, <code>/mute</code>, <code>/vocalcut</code>, <code>/night</code>, <code>/master/all</code>, <code>/master/l</code>, <code>/master/r</code>, <code>/scene/1..8</code></td></tr>
+          <tr><td>REST &amp; Webhooks</td><td><code>/api/remote/info</code>, <code>/pair</code>, <code>/state</code>, <code>/action</code>, <code>/sync/export</code>, <code>/sync/import</code>, <code>/api/integrations/webhook</code>, <code>/api/integrations/streamdeck</code></td></tr>
+          <tr><td>ไฟล์ตั้งค่า APO</td><td><code>C:\Program Files\EqualizerAPO\config\pskeq.txt</code> (และ <code>config.txt</code>)</td></tr>
+          <tr><td>ฐานข้อมูล KV &amp; Watchdog Logs</td><td><code>%LOCALAPPDATA%\PSKEQ\</code> และ <code>%APPDATA%\PSK_EQ\</code></td></tr>
+          <tr><td>ไฟล์อัดเสียง WAV 32-bit</td><td><code>%USERPROFILE%\Documents\PSK_EQ_Recordings\</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s-faq">
+      <h3>7. การแก้ไขปัญหาที่พบบ่อย (Troubleshooting Matrix)</h3>
+      <div class="warn"><strong>เปิด Windows แล้วเสียง YouTube/Spotify ไม่เปลี่ยน:</strong> เช็กมุมซ้ายบนให้เป็นสีเขียว <code>APO Active</code> · หากขึ้น <code>APO Denied</code> ให้คลิกขวา <code>PSK EQ Studio.exe</code> → <em>Run as administrator</em> 1 ครั้ง · หากขึ้น <code>No APO</code> ให้เปิด Equalizer APO Configurator ติ๊กเลือกอุปกรณ์ขาออกแล้วรีสตาร์ต Windows 1 ครั้ง</div>
+      <div class="warn"><strong>ต้องการใช้ Tube Saturation / 4-Band MBC / 8D ทั้ง Windows:</strong> ติดตั้ง VB-Audio Virtual Cable ตั้งเป็น Default Playback แล้วเปิด <em>SYSTEM FULL-DSP AUDIO PIPE</em> ในแท็บ <em>Studio I/O &amp; Live</em></div>
+      <div class="tip"><strong>แถบด้านบนขยับจนตาลาย:</strong> กดปุ่ม <code>👁 นิ่ง</code> บน Smart Telemetry Pill ด้านบนเพื่อสลับเข้า <em>Calm Mode</em> และเลือก Visualizer แบบ <code>Calm Curve</code> ในหน้า Graphic EQ</div>
+      <div class="warn"><strong>Android ติดตั้ง PSK-EQ-v1.0.apk ไม่ผ่าน (App not installed):</strong> ลบแอป PSK EQ รุ่นเก่า (เช่น v4.0 ที่มี versionCode สูงกว่า) ออกจากเครื่องก่อน แล้วจึงติดตั้ง <code>PSK-EQ-v1.0.apk</code></div>
+      <div class="tip"><strong>Android Spectrum ไม่ขยับ หรือหา PC Wi-Fi ไม่เจอ:</strong> อนุญาตสิทธิ์ Microphone (<code>RECORD_AUDIO</code>) สำหรับ Spectrum และตรวจสอบให้ PC กับมือถืออยู่ใน Wi-Fi Subnet เดียวกัน พร้อมเปิดพอร์ต TCP <code>47832</code> / UDP <code>47833</code> บน Firewall</div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const box = document.getElementById('searchBox');
+  const secs = [...document.querySelectorAll('main section')];
+  box.addEventListener('input', () => {
+    const q = box.value.trim().toLowerCase();
+    secs.forEach(s => {
+      s.classList.toggle('hidden', q && !s.textContent.toLowerCase().includes(q));
+    });
+  });
+</script>
+</body>
+</html>
